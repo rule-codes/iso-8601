@@ -1,0 +1,225 @@
+import Foundation
+import Testing
+import Time
+
+@testable import ISO_8601
+
+@Suite
+struct `ISO.8601.Parser Tests` {
+    @Suite struct Unit {}
+    @Suite struct `Edge Case` {}
+    @Suite struct Integration {}
+}
+
+extension `ISO.8601.Parser Tests`.Unit {
+
+    @Test
+    func `Parse calendar date extended`() throws {
+        let dt = try ISO.`8601`.DateTime("2024-01-15")
+
+        #expect(dt.date.year == 2024)
+        #expect(dt.date.month == 1)
+        #expect(dt.date.day == 15)
+    }
+
+    @Test
+    func `Parse calendar date basic`() throws {
+        let dt = try ISO.`8601`.DateTime("20240115")
+
+        #expect(dt.date.year == 2024)
+        #expect(dt.date.month == 1)
+        #expect(dt.date.day == 15)
+    }
+
+    @Test
+    func `Parse week date extended`() throws {
+        let dt = try ISO.`8601`.DateTime("2024-W03-1")
+
+        let weekDate = ISO.`8601`.WeekDate(dt.date)
+        #expect(weekDate.weekYear == 2024)
+        #expect(weekDate.week == 3)
+        #expect(weekDate.weekday == 1)
+    }
+
+    @Test
+    func `Parse week date basic`() throws {
+        let dt = try ISO.`8601`.DateTime("2024W031")
+
+        let weekDate = ISO.`8601`.WeekDate(dt.date)
+        #expect(weekDate.weekYear == 2024)
+        #expect(weekDate.week == 3)
+        #expect(weekDate.weekday == 1)
+    }
+
+    @Test
+    func `Parse ordinal date extended`() throws {
+        let dt = try ISO.`8601`.DateTime("2024-039")
+
+        let ordinal = ISO.`8601`.OrdinalDate(dt.date)
+        #expect(ordinal.year == 2024)
+        #expect(ordinal.day == 39)
+    }
+
+    @Test
+    func `Parse ordinal date basic`() throws {
+        let dt = try ISO.`8601`.DateTime("2024039")
+
+        let ordinal = ISO.`8601`.OrdinalDate(dt.date)
+        #expect(ordinal.year == 2024)
+        #expect(ordinal.day == 39)
+    }
+
+    @Test
+    func `Parse datetime with UTC timezone`() throws {
+        let dt = try ISO.`8601`.DateTime("2024-01-15T12:30:00Z")
+
+        #expect(dt.date.year == 2024)
+        #expect(dt.date.month == 1)
+        #expect(dt.date.day == 15)
+        #expect(dt.hour == 12)
+        #expect(dt.minute == 30)
+        #expect(dt.second == 0)
+        #expect(dt.offset.seconds == 0)
+    }
+
+    @Test
+    func `Parse datetime basic format with UTC`() throws {
+        let dt = try ISO.`8601`.DateTime("20240115T123000Z")
+
+        #expect(dt.date.year == 2024)
+        #expect(dt.date.month == 1)
+        #expect(dt.date.day == 15)
+        #expect(dt.hour == 12)
+        #expect(dt.minute == 30)
+        #expect(dt.second == 0)
+    }
+
+    @Test
+    func `Parse datetime with positive offset extended`() throws {
+        let dt = try ISO.`8601`.DateTime("2024-01-15T12:30:00+05:30")
+
+        #expect(dt.offset.seconds == 19800)
+    }
+
+    @Test
+    func `Parse datetime with positive offset basic`() throws {
+        let dt = try ISO.`8601`.DateTime("2024-01-15T12:30:00+0530")
+
+        #expect(dt.offset.seconds == 19800)
+    }
+
+    @Test
+    func `Parse datetime with negative offset`() throws {
+        let dt = try ISO.`8601`.DateTime("2024-01-15T12:30:00-05:00")
+
+        #expect(dt.offset.seconds == -18000)
+    }
+
+    @Test
+    func `Parse datetime without seconds`() throws {
+        let dt = try ISO.`8601`.DateTime("2024-01-15T12:30Z")
+
+        #expect(dt.hour == 12)
+        #expect(dt.minute == 30)
+        #expect(dt.second == 0)
+    }
+}
+
+extension `ISO.8601.Parser Tests`.`Edge Case` {
+
+    @Test
+    func `Reject invalid date format`() throws {
+        #expect(throws: __DateTimeParserError.self) {
+            _ = try ISO.`8601`.DateTime("invalid")
+        }
+    }
+
+    @Test
+    func `Reject invalid month`() throws {
+        #expect(throws: __DateTimeParserError.self) {
+            _ = try ISO.`8601`.DateTime("2024-13-01")
+        }
+    }
+
+    @Test
+    func `Reject invalid day`() throws {
+        #expect(throws: __DateTimeParserError.self) {
+            _ = try ISO.`8601`.DateTime("2024-02-30")
+        }
+    }
+
+    @Test
+    func `Reject empty string`() throws {
+        #expect(throws: __DateTimeParserError.self) {
+            _ = try ISO.`8601`.DateTime("")
+        }
+    }
+}
+
+extension `ISO.8601.Parser Tests`.Integration {
+
+    @Test
+    func `Round-trip calendar date extended`() throws {
+        let original = try ISO.`8601`.DateTime(
+            year: 2024,
+            month: 1,
+            day: 15,
+            hour: 12,
+            minute: 30,
+            second: 45
+        )
+        let formatted = ISO.`8601`.DateTime.Formatter.format(original)
+        let parsed = try ISO.`8601`.DateTime(formatted)
+
+        #expect(original == parsed)
+    }
+
+    @Test
+    func `Round-trip calendar date basic`() throws {
+        let original = try ISO.`8601`.DateTime(
+            year: 2024,
+            month: 1,
+            day: 15,
+            hour: 12,
+            minute: 30,
+            second: 45
+        )
+        let formatted = ISO.`8601`.DateTime.Formatter.format(
+            original,
+            date: .calendar(extended: false),
+            time: .time(extended: false),
+            timezone: .utc
+        )
+        let parsed = try ISO.`8601`.DateTime(formatted)
+
+        #expect(original == parsed)
+    }
+
+    @Test
+    func `Round-trip week date`() throws {
+        let original = try ISO.`8601`.DateTime(year: 2024, month: 1, day: 15, hour: 12, minute: 30)
+        let formatted = ISO.`8601`.DateTime.Formatter.format(
+            original,
+            date: .week(extended: true),
+            time: .time(extended: true),
+            timezone: .utc
+        )
+        let parsed = try ISO.`8601`.DateTime(formatted)
+
+        #expect(original == parsed)
+    }
+
+    @Test
+    func `Round-trip ordinal date`() throws {
+        let original = try ISO.`8601`.DateTime(year: 2024, month: 2, day: 8, hour: 14, minute: 30)
+        let formatted = ISO.`8601`.DateTime.Formatter.format(
+            original,
+            date: .ordinal(extended: true),
+            time: .time(extended: true),
+            timezone: .utc
+        )
+        let parsed = try ISO.`8601`.DateTime(formatted)
+
+        #expect(original == parsed)
+    }
+}
