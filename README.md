@@ -1,6 +1,6 @@
 # iso-8601
 
-Use this package when you need to read or write ISO 8601 text: dates and times, durations, intervals and repeating intervals. Start from `` ISO.`8601`.DateTime `` for a point in time, `` ISO.`8601`.Duration `` for an amount of time, and `` ISO.`8601`.Interval `` or `` ISO.`8601`.RecurringInterval `` for spans. For the internet timestamp profile only, use swift-rfc-3339.
+Use this package when you need to read or write ISO 8601 text: dates and times, durations, intervals and repeating intervals. Start from `` ISO.`8601`.DateTime `` for a point in time, `` ISO.`8601`.Duration `` for an amount of time, and `` ISO.`8601`.Interval `` or `` ISO.`8601`.RecurringInterval `` for spans. For calendar arithmetic, use `` ISO.`8601`.DateTime.adding(_:) ``; for the calendar date of an instant in a time zone, `` ISO.`8601`.CalendarDate(_:in:) `` with a `Time.Zone` or a `Time.Zone.Rule`. For the internet timestamp profile only, use ietf-rfc-3339, which also converts to and from this package's date-time.
 
 ## Laws
 
@@ -22,3 +22,6 @@ Use this package when you need to read or write ISO 8601 text: dates and times, 
 - `` ISO.`8601`.Weekday `` numbers Monday as 1 and Sunday as 7 in `` ISO.`8601`.Weekday.isoNumber ``, but encodes as its raw value, which counts from Sunday as 0.
 - A week year has 53 weeks when January 1 is a Thursday, or a Wednesday in a leap year. Otherwise it has 52. Week 1 is the week that contains January 4.
 - `` ISO.`8601`.DateTime ``, `` ISO.`8601`.Time ``, `` ISO.`8601`.Duration ``, `` ISO.`8601`.Interval `` and `` ISO.`8601`.RecurringInterval `` encode as their description string and decode by parsing it.
+- `` ISO.`8601`.DateTime.adding(_:) `` and `` ISO.`8601`.DateTime.subtracting(_:) `` apply years and months first, on the calendar, and keep the day of the month unless the new month is shorter, in which case the day becomes its last day. January 31 plus one month is February 29 in 2024. Days, hours, minutes and seconds are then applied to the instant, with a day as exactly 86,400 seconds. The result keeps the original offset, and a result past year 9999 throws.
+- `` ISO.`8601`.Duration.swiftDuration `` is nil when the duration has any years or months, since those have no fixed length, and when the total number of seconds overflows `Int`. Days count as 86,400 seconds. A duration made from a `Swift.Duration` holds hours, minutes, seconds and nanoseconds only, never days, and drops anything finer than a nanosecond.
+- `` ISO.`8601`.CalendarDate(_:in:) `` adds the offset to the instant and takes the day that holds the result. A day starts at local midnight, inclusive. With a `Time.Zone.Rule`, the offset is the one in effect at that instant. The offset may have any number of seconds.
