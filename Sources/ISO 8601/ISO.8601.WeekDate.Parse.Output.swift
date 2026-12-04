@@ -9,10 +9,10 @@ extension ISO.`8601`.WeekDate.Parse {
         public let weekday: Int
 
         @inlinable
-        public init(weekYear: Int, week: Int, weekday: Int) {
-            self.weekYear = weekYear
-            self.week = week
-            self.weekday = weekday
+        public init(weekYear: some BinaryInteger, week: some BinaryInteger, weekday: some BinaryInteger) {
+            self.weekYear = Int(weekYear)
+            self.week = Int(week)
+            self.weekday = Int(weekday)
         }
     }
 }

@@ -143,7 +143,7 @@ extension `FoundationComparison Tests`.`Foundation Comparison Tests`.Integration
         }
 
         let weeks = ISO.`8601`.WeekDate.numberOfWeeks(inWeekYear: year)
-        #expect(weeks == expectedWeeks, "\(desc) should have exactly \(expectedWeeks) weeks")
+        #expect(Int(bitPattern: weeks) == expectedWeeks, "\(desc) should have exactly \(expectedWeeks) weeks")
     }
 
     @Test

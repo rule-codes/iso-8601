@@ -8,11 +8,16 @@ extension ISO.`8601`.Time.Parse {
         public let nanoseconds: Int
 
         @inlinable
-        public init(hour: Int, minute: Int, second: Int, nanoseconds: Int) {
-            self.hour = hour
-            self.minute = minute
-            self.second = second
-            self.nanoseconds = nanoseconds
+        public init(
+            hour: some BinaryInteger,
+            minute: some BinaryInteger,
+            second: some BinaryInteger,
+            nanoseconds: some BinaryInteger
+        ) {
+            self.hour = Int(hour)
+            self.minute = Int(minute)
+            self.second = Int(second)
+            self.nanoseconds = Int(nanoseconds)
         }
     }
 }

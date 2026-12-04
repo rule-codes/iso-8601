@@ -28,8 +28,17 @@ extension ISO.`8601`.RecurringInterval.Parser: Parsing {
         } catch {
             throw .intervalError(error)
         }
+        let count: Cardinal?
+        if let repetitions {
+            guard let value = UInt(exactly: repetitions) else {
+                throw .recurringInterval(.negativeRepetitions(repetitions))
+            }
+            count = Cardinal(value)
+        } else {
+            count = nil
+        }
         do throws(ISO.`8601`.RecurringInterval.Error) {
-            return try ISO.`8601`.RecurringInterval(repetitions: repetitions, interval: interval)
+            return try ISO.`8601`.RecurringInterval(repetitions: count, interval: interval)
         } catch {
             throw .recurringInterval(error)
         }

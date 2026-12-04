@@ -6,10 +6,10 @@ extension ISO.`8601`.CalendarDate.Parse {
         public let day: Int
 
         @inlinable
-        public init(year: Int, month: Int, day: Int) {
-            self.year = year
-            self.month = month
-            self.day = day
+        public init(year: some BinaryInteger, month: some BinaryInteger, day: some BinaryInteger) {
+            self.year = Int(year)
+            self.month = Int(month)
+            self.day = Int(day)
         }
     }
 }

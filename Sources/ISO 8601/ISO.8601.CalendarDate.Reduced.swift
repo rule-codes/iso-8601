@@ -17,7 +17,12 @@ extension ISO.`8601`.CalendarDate {
         }
 
         /// Fails when the parts name no date, month or year. A day needs a month.
-        public init(year: Int, month: Int? = nil, day: Int? = nil) throws(ISO.`8601`.CalendarDate.Error) {
+        public init(
+            year: some BinaryInteger,
+            month: Int? = nil,
+            day: Int? = nil
+        ) throws(ISO.`8601`.CalendarDate.Error) {
+            let year = Int(clamping: year)
             guard let month else {
                 guard ISO.`8601`.CalendarDate.years.contains(year) else { throw .yearOutOfRange(year) }
                 if let day { throw .dayOutOfRange(day, month: 0, year: year) }
@@ -42,12 +47,6 @@ extension ISO.`8601`.CalendarDate {
 }
 
 extension ISO.`8601`.CalendarDate.Reduced {
-
-    public enum Precision: String, Sendable, Hashable, CaseIterable {
-        case day
-        case month
-        case year
-    }
 
     public var precision: Precision {
         if day != nil { return .day }

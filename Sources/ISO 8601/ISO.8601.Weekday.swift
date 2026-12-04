@@ -13,12 +13,13 @@ extension ISO.`8601` {
 
 extension ISO.`8601`.Weekday {
 
-    public init?(isoNumber: Int) {
-        guard (1...7).contains(isoNumber) else { return nil }
+    public init?(isoNumber: some BinaryInteger) {
+        guard let isoNumber = Int(exactly: isoNumber), (1...7).contains(isoNumber) else { return nil }
         self = Self.allCases[isoNumber % 7]
     }
 
-    public init?(gregorianNumber: Int) {
+    public init?(gregorianNumber: some BinaryInteger) {
+        guard let gregorianNumber = Int(exactly: gregorianNumber) else { return nil }
         self.init(rawValue: gregorianNumber)
     }
 

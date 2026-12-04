@@ -6,9 +6,11 @@ extension ISO.`8601` {
 
         public let day: Int
 
-        public init(year: Int, day: Int) throws(Error) {
+        public init(year: some BinaryInteger, day: some BinaryInteger) throws(Error) {
+            let year = Int(clamping: year)
+            let day = Int(clamping: day)
             guard ISO.`8601`.CalendarDate.years.contains(year) else { throw .yearOutOfRange(year) }
-            guard (1...ISO.`8601`.CalendarDate.numberOfDays(inYear: year)).contains(day) else {
+            guard (1...Int(bitPattern: ISO.`8601`.CalendarDate.numberOfDays(inYear: year))).contains(day) else {
                 throw .dayOutOfRange(day, year: year)
             }
             self.year = year

@@ -6,9 +6,9 @@ extension ISO.`8601`.OrdinalDate.Parse {
         public let day: Int
 
         @inlinable
-        public init(year: Int, day: Int) {
-            self.year = year
-            self.day = day
+        public init(year: some BinaryInteger, day: some BinaryInteger) {
+            self.year = Int(year)
+            self.day = Int(day)
         }
     }
 }
