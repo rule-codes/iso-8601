@@ -16,6 +16,7 @@ extension ISO.`8601`.DateTime.Formatter {
             switch (time, timezone) {
             case (.time, .utc):
                 value.date.daysSinceUnixEpoch * 86_400 + value.secondOfDay - value.offset.seconds
+
             case (.none, _), (.time, .none), (.time, .offset):
                 value.date.daysSinceUnixEpoch * 86_400 + value.secondOfDay
             }
@@ -24,6 +25,7 @@ extension ISO.`8601`.DateTime.Formatter {
         return switch time {
         case .none:
             formatDate(days: days, format: date)
+
         case .time(let extended):
             formatDate(days: days, format: date)
                 + "T"

@@ -22,6 +22,7 @@ extension ISO.`8601`.Numeral {
         switch format {
         case .trimmed:
             fraction(nanoseconds: nanoseconds)
+
         case .digits(let count):
             count <= 0 ? "" : "." + String(padded(nanoseconds, width: 9).prefix(min(count, 9)))
         }
