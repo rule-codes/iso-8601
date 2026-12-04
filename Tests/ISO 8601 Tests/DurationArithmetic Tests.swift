@@ -1,7 +1,7 @@
-@testable import ISO_8601
 import Testing
 import Time
 
+@testable import ISO_8601
 
 enum `DurationArithmetic Tests` {}
 
