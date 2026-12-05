@@ -20,14 +20,21 @@ extension ISO.`8601` {
         public let nanoseconds: Int
 
         public init(
-            years: Int = 0,
-            months: Int = 0,
-            days: Int = 0,
-            hours: Int = 0,
-            minutes: Int = 0,
-            seconds: Int = 0,
-            nanoseconds: Int = 0
+            years: some BinaryInteger = Int.zero,
+            months: some BinaryInteger = Int.zero,
+            days: some BinaryInteger = Int.zero,
+            hours: some BinaryInteger = Int.zero,
+            minutes: some BinaryInteger = Int.zero,
+            seconds: some BinaryInteger = Int.zero,
+            nanoseconds: some BinaryInteger = Int.zero
         ) throws(Error) {
+            let years = Int(years)
+            let months = Int(months)
+            let days = Int(days)
+            let hours = Int(hours)
+            let minutes = Int(minutes)
+            let seconds = Int(seconds)
+            let nanoseconds = Int(clamping: nanoseconds)
             guard (0..<1_000_000_000).contains(nanoseconds) else {
                 throw .nanosecondsOutOfRange(nanoseconds)
             }

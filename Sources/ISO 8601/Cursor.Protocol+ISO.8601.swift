@@ -8,7 +8,7 @@ extension Cursor.`Protocol` where Element == Byte, Failure == Never {
     mutating func upcoming() -> ASCII.Code? {
         let mark = checkpoint
         defer { seek(to: mark) }
-        return next().flatMap { byte in try? ASCII.Code(byte) }
+        return next().flatMap { byte in ASCII.Validation.isASCII(byte.bitPattern) ? ASCII.Code(unchecked: byte) : nil }
     }
 
     @usableFromInline

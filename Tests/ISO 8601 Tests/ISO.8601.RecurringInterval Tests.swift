@@ -192,11 +192,8 @@ extension `ISO.8601.RecurringInterval Tests`.`Edge Case` {
 
     @Test
     func `Reject negative repetitions`() throws {
-        let duration = try ISO.`8601`.Duration(days: 1)
-        let interval = ISO.`8601`.Interval.duration(duration)
-
-        #expect(throws: ISO.`8601`.RecurringInterval.Error.self) {
-            _ = try ISO.`8601`.RecurringInterval(repetitions: -1, interval: interval)
+        #expect(throws: __RecurringIntervalParserError.self) {
+            _ = try ISO.`8601`.RecurringInterval("R-1/P1D")
         }
     }
 

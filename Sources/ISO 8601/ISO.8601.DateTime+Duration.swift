@@ -36,7 +36,7 @@ extension ISO.`8601`.DateTime {
             throw .date(.yearOutOfRange(Int(clamping: shiftedYear)))
         }
         let month = Int(monthIndex - shiftedYear * 12) + 1
-        let day = min(date.day, ISO.`8601`.CalendarDate.numberOfDays(inMonth: month, year: year))
+        let day = min(date.day, Int(bitPattern: ISO.`8601`.CalendarDate.numberOfDays(inMonth: month, year: year)))
 
         let anchor = try ISO.`8601`.DateTime(
             year: year,

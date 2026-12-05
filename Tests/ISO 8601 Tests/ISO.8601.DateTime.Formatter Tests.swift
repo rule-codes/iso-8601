@@ -5,13 +5,13 @@ import Testing
 enum `ISO.8601.DateTime.Formatter Tests` {}
 
 extension `ISO.8601.DateTime.Formatter Tests` {
-    @Suite struct Tests {
+    @Suite struct Test {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
     }
 }
 
-extension `ISO.8601.DateTime.Formatter Tests`.Tests.Unit {
+extension `ISO.8601.DateTime.Formatter Tests`.Test.Unit {
     @Test
     func `UTC format renders the true UTC instant, not the offset-shifted local wall clock`()
         throws
@@ -47,7 +47,7 @@ extension `ISO.8601.DateTime.Formatter Tests`.Tests.Unit {
     }
 }
 
-extension `ISO.8601.DateTime.Formatter Tests`.Tests.`Edge Case` {
+extension `ISO.8601.DateTime.Formatter Tests`.Test.`Edge Case` {
     @Test
     func `UTC format rolls the date across the day boundary when the offset requires it`()
         throws
@@ -103,7 +103,7 @@ extension `ISO.8601.DateTime.Formatter Tests`.Tests.`Edge Case` {
     }
 }
 
-extension `ISO.8601.DateTime.Formatter Tests`.Tests.Unit {
+extension `ISO.8601.DateTime.Formatter Tests`.Test.Unit {
     @Test
     func `A fixed fraction keeps its zeros and truncates`() throws {
         let whole = try ISO.`8601`.DateTime(year: 2026, month: 11, day: 17, hour: 12)

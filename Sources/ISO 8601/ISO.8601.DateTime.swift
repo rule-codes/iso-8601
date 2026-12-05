@@ -20,12 +20,16 @@ extension ISO.`8601` {
 
         public init(
             date: CalendarDate,
-            hour: Int = 0,
-            minute: Int = 0,
-            second: Int = 0,
-            nanoseconds: Int = 0,
+            hour: some BinaryInteger = Int.zero,
+            minute: some BinaryInteger = Int.zero,
+            second: some BinaryInteger = Int.zero,
+            nanoseconds: some BinaryInteger = Int.zero,
             offset: Timezone.Offset = .utc
         ) throws(Error) {
+            let hour = Int(clamping: hour)
+            let minute = Int(clamping: minute)
+            let second = Int(clamping: second)
+            let nanoseconds = Int(clamping: nanoseconds)
             guard (0...23).contains(hour) else { throw .hourOutOfRange(hour) }
             guard (0...59).contains(minute) else { throw .minuteOutOfRange(minute) }
             guard (0...59).contains(second) else { throw .secondOutOfRange(second) }
@@ -45,13 +49,13 @@ extension ISO.`8601` {
 extension ISO.`8601`.DateTime {
 
     public init(
-        year: Int,
-        month: Int,
-        day: Int,
-        hour: Int = 0,
-        minute: Int = 0,
-        second: Int = 0,
-        nanoseconds: Int = 0,
+        year: some BinaryInteger,
+        month: some BinaryInteger,
+        day: some BinaryInteger,
+        hour: some BinaryInteger = Int.zero,
+        minute: some BinaryInteger = Int.zero,
+        second: some BinaryInteger = Int.zero,
+        nanoseconds: some BinaryInteger = Int.zero,
         offset: ISO.`8601`.Timezone.Offset = .utc
     ) throws(Error) {
         let date: ISO.`8601`.CalendarDate

@@ -5,8 +5,8 @@ extension ISO.`8601`.Timezone.Offset.Parse {
         public let totalSeconds: Int
 
         @inlinable
-        public init(totalSeconds: Int) {
-            self.totalSeconds = totalSeconds
+        public init(totalSeconds: some BinaryInteger) {
+            self.totalSeconds = Int(totalSeconds)
         }
     }
 }

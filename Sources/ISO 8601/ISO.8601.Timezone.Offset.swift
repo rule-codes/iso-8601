@@ -4,7 +4,8 @@ extension ISO.`8601`.Timezone {
 
         public let seconds: Int
 
-        public init(seconds: Int) throws(Error) {
+        public init(seconds: some BinaryInteger) throws(Error) {
+            let seconds = Int(clamping: seconds)
             guard seconds.magnitude <= 23 * 3_600 + 59 * 60 else { throw .outOfRange(seconds) }
             guard seconds.isMultiple(of: 60) else { throw .fractionalMinute(seconds) }
             self.init(unchecked: seconds)

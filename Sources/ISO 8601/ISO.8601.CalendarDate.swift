@@ -8,10 +8,13 @@ extension ISO.`8601` {
 
         public let day: Int
 
-        public init(year: Int, month: Int, day: Int) throws(Error) {
+        public init(year: some BinaryInteger, month: some BinaryInteger, day: some BinaryInteger) throws(Error) {
+            let year = Int(clamping: year)
+            let month = Int(clamping: month)
+            let day = Int(clamping: day)
             guard Self.years.contains(year) else { throw .yearOutOfRange(year) }
             guard (1...12).contains(month) else { throw .monthOutOfRange(month) }
-            guard (1...Self.numberOfDays(inMonth: month, year: year)).contains(day) else {
+            guard (1...Int(bitPattern: Self.numberOfDays(inMonth: month, year: year))).contains(day) else {
                 throw .dayOutOfRange(day, month: month, year: year)
             }
             self.init(unchecked: (year, month, day))
@@ -30,12 +33,12 @@ extension ISO.`8601`.CalendarDate {
 
     public static let years: ClosedRange<Int> = 0...9999
 
-    public static func isLeapYear(_ year: Int) -> Bool {
+    public static func isLeapYear(_ year: some BinaryInteger) -> Bool {
         year.isMultiple(of: 4) && (!year.isMultiple(of: 100) || year.isMultiple(of: 400))
     }
 
-    public static func numberOfDays(inMonth month: Int, year: Int) -> Int {
-        switch month {
+    public static func numberOfDays(inMonth month: some BinaryInteger, year: some BinaryInteger) -> Cardinal {
+        switch Int(clamping: month) {
         case 1, 3, 5, 7, 8, 10, 12: 31
         case 4, 6, 9, 11: 30
         case 2: isLeapYear(year) ? 29 : 28
@@ -43,14 +46,15 @@ extension ISO.`8601`.CalendarDate {
         }
     }
 
-    public static func numberOfDays(inYear year: Int) -> Int {
+    public static func numberOfDays(inYear year: some BinaryInteger) -> Cardinal {
         isLeapYear(year) ? 366 : 365
     }
 }
 
 extension ISO.`8601`.CalendarDate {
 
-    public init(daysSinceUnixEpoch days: Int) throws(Error) {
+    public init(daysSinceUnixEpoch days: some BinaryInteger) throws(Error) {
+        let days = Int(clamping: days)
         guard Self.representableDays.contains(days) else {
             throw .daysSinceUnixEpochOutOfRange(days)
         }

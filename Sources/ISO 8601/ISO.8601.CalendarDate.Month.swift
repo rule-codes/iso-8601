@@ -7,7 +7,9 @@ extension ISO.`8601`.CalendarDate {
 
         public let month: Int
 
-        public init(year: Int, month: Int) throws(ISO.`8601`.CalendarDate.Error) {
+        public init(year: some BinaryInteger, month: some BinaryInteger) throws(ISO.`8601`.CalendarDate.Error) {
+            let year = Int(clamping: year)
+            let month = Int(clamping: month)
             guard ISO.`8601`.CalendarDate.years.contains(year) else { throw .yearOutOfRange(year) }
             guard (1...12).contains(month) else { throw .monthOutOfRange(month) }
             self.year = year
@@ -44,7 +46,7 @@ extension ISO.`8601`.CalendarDate.Month {
     }
 
     public var numberOfDays: Int {
-        ISO.`8601`.CalendarDate.numberOfDays(inMonth: month, year: year)
+        Int(bitPattern: ISO.`8601`.CalendarDate.numberOfDays(inMonth: month, year: year))
     }
 }
 
