@@ -19,7 +19,7 @@ extension `DurationArithmetic Tests` {
             let swiftDuration = duration.swiftDuration
 
             #expect(swiftDuration != nil)
-            let expected = Duration.seconds(2 * 3600 + 30 * 60 + 45)
+            let expected = Swift.Duration.seconds(2 * 3600 + 30 * 60 + 45)
             #expect(swiftDuration == expected)
         }
 
@@ -30,7 +30,7 @@ extension `DurationArithmetic Tests` {
             let swiftDuration = duration.swiftDuration
 
             #expect(swiftDuration != nil)
-            let expected = Duration.seconds(86400 + 12 * 3600)
+            let expected = Swift.Duration.seconds(86400 + 12 * 3600)
             #expect(swiftDuration == expected)
         }
 
@@ -41,7 +41,7 @@ extension `DurationArithmetic Tests` {
             let swiftDuration = duration.swiftDuration
 
             #expect(swiftDuration != nil)
-            let expected = Duration.seconds(1) + Duration.nanoseconds(500_000_000)
+            let expected = Swift.Duration.seconds(1) + Swift.Duration.nanoseconds(500_000_000)
             #expect(swiftDuration == expected)
         }
 
@@ -62,7 +62,7 @@ extension `DurationArithmetic Tests` {
         @available(macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, *)
         @Test
         func `convert Swift Duration To ISO8601`() throws {
-            let swiftDuration = Duration.seconds(3661)
+            let swiftDuration = Swift.Duration.seconds(3661)
             let iso8601 = try ISO.`8601`.Duration(swiftDuration)
 
             #expect(iso8601.years == 0)
@@ -76,7 +76,7 @@ extension `DurationArithmetic Tests` {
         @available(macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, *)
         @Test
         func `convert Swift Duration With Nanoseconds`() throws {
-            let swiftDuration = Duration.seconds(1) + Duration.nanoseconds(123_456_789)
+            let swiftDuration = Swift.Duration.seconds(1) + Swift.Duration.nanoseconds(123_456_789)
             let iso8601 = try ISO.`8601`.Duration(swiftDuration)
 
             #expect(iso8601.seconds == 1)

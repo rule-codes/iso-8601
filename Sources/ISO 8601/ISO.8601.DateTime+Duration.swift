@@ -51,8 +51,8 @@ extension ISO.`8601`.DateTime {
 
         let perSecond: Int128 = 1_000_000_000
         let total =
-            Int128(anchor.instant.secondsSinceUnixEpoch) * perSecond
-            + Int128(anchor.instant.nanosecondFraction)
+            Int128(anchor.instant.seconds) * perSecond
+            + Int128(anchor.instant.nanoseconds)
             + seconds * perSecond
             + nanoseconds
         let fraction = (total % perSecond + perSecond) % perSecond

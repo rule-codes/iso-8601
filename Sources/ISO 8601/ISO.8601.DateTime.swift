@@ -78,8 +78,8 @@ extension ISO.`8601`.DateTime {
         offset: ISO.`8601`.Timezone.Offset = .utc
     ) throws(Error) {
         let local =
-            Int128(instant.secondsSinceUnixEpoch) * Self.nanosecondsPerSecond
-            + Int128(instant.nanosecondFraction)
+            Int128(instant.seconds) * Self.nanosecondsPerSecond
+            + Int128(instant.nanoseconds)
             + Int128(offset.seconds) * Self.nanosecondsPerSecond
         let nanosecondOfDay =
             (local % Self.nanosecondsPerDay + Self.nanosecondsPerDay) % Self.nanosecondsPerDay

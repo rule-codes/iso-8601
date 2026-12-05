@@ -129,7 +129,7 @@ extension `Calendar Date Zone Tests` {
             // Samoa skipped 2011-12-30: -10:00 until 2011-12-30T10:00:00Z, then +14:00.
             let change: Int64 = 1_325_239_200
             let samoa = Time.Zone.Rule { instant in
-                instant.secondsSinceUnixEpoch < change ? .seconds(-36_000) : .seconds(50_400)
+                instant.seconds < change ? .seconds(-36_000) : .seconds(50_400)
             }
             let last = try ISO.`8601`.CalendarDate(`Calendar Date Zone Tests`.instant(change - 1), in: samoa)
             let first = try ISO.`8601`.CalendarDate(`Calendar Date Zone Tests`.instant(change), in: samoa)

@@ -21,7 +21,7 @@ extension ISO.`8601`.CalendarDate {
 
     /// The number of local days from 1970-01-01 to `instant`, counting a day from local midnight.
     private static func daysSinceUnixEpoch(_ instant: Time.Instant, in zone: Time.Zone) throws(Error) -> Int {
-        let seconds = Int128(instant.secondsSinceUnixEpoch)
+        let seconds = Int128(instant.seconds)
         guard let offset = Int(exactly: zone.offset) else {
             throw .daysSinceUnixEpochOutOfRange(Int(clamping: seconds / 86_400))
         }
