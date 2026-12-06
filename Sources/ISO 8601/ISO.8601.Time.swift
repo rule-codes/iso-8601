@@ -14,13 +14,15 @@ extension ISO.`8601` {
 
         public init(
             hour: some BinaryInteger,
-            minute: Int? = nil,
-            second: Int? = nil,
+            minute: (some BinaryInteger)? = Int?.none,
+            second: (some BinaryInteger)? = Int?.none,
             nanoseconds: some BinaryInteger = Int.zero,
             offset: Timezone.Offset? = nil
         ) throws(Error) {
             let hour = Int(clamping: hour)
             let nanoseconds = Int(clamping: nanoseconds)
+            let minute = minute.map { Int(clamping: $0) }
+            let second = second.map { Int(clamping: $0) }
             guard (0...24).contains(hour) else { throw .hourOutOfRange(hour) }
             guard hour < 24 || (minute ?? 0, second ?? 0, nanoseconds) == (0, 0, 0) else {
                 throw .invalidEndOfDay

@@ -17,7 +17,7 @@ extension `ISO.8601.RecurringInterval Tests`.Unit {
         let start = try ISO.`8601`.DateTime(year: 2019, month: 1, day: 1)
         let duration = try ISO.`8601`.Duration(days: 1)
         let interval = ISO.`8601`.Interval.startDuration(start: start, duration: duration)
-        let recurring = try ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
+        let recurring = ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
 
         #expect(recurring.repetitions == 5)
         #expect(recurring.isUnlimited == false)
@@ -28,7 +28,7 @@ extension `ISO.8601.RecurringInterval Tests`.Unit {
     func `Create unlimited recurring interval`() throws {
         let duration = try ISO.`8601`.Duration(days: 7)
         let interval = ISO.`8601`.Interval.duration(duration)
-        let recurring = try ISO.`8601`.RecurringInterval(repetitions: nil, interval: interval)
+        let recurring = ISO.`8601`.RecurringInterval(repetitions: nil, interval: interval)
 
         #expect(recurring.repetitions == nil)
         #expect(recurring.isUnlimited == true)
@@ -39,7 +39,7 @@ extension `ISO.8601.RecurringInterval Tests`.Unit {
         let start = try ISO.`8601`.DateTime(year: 2019, month: 1, day: 1)
         let duration = try ISO.`8601`.Duration(days: 1)
         let interval = ISO.`8601`.Interval.startDuration(start: start, duration: duration)
-        let recurring = try ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
+        let recurring = ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
         let formatted = recurring.description
 
         #expect(formatted.hasPrefix("R5/"))
@@ -52,7 +52,7 @@ extension `ISO.8601.RecurringInterval Tests`.Unit {
         let start = try ISO.`8601`.DateTime(year: 2019, month: 1, day: 1)
         let duration = try ISO.`8601`.Duration(days: 7)
         let interval = ISO.`8601`.Interval.startDuration(start: start, duration: duration)
-        let recurring = try ISO.`8601`.RecurringInterval(repetitions: nil, interval: interval)
+        let recurring = ISO.`8601`.RecurringInterval(repetitions: nil, interval: interval)
         let formatted = recurring.description
 
         #expect(formatted.hasPrefix("R/"))
@@ -63,7 +63,7 @@ extension `ISO.8601.RecurringInterval Tests`.Unit {
     func `Format recurring with duration only`() throws {
         let duration = try ISO.`8601`.Duration(months: 1)
         let interval = ISO.`8601`.Interval.duration(duration)
-        let recurring = try ISO.`8601`.RecurringInterval(repetitions: 12, interval: interval)
+        let recurring = ISO.`8601`.RecurringInterval(repetitions: 12, interval: interval)
         let formatted = recurring.description
 
         #expect(formatted == "R12/P1M")
@@ -161,8 +161,8 @@ extension `ISO.8601.RecurringInterval Tests`.Unit {
     func `Recurring intervals with same values are equal`() throws {
         let duration = try ISO.`8601`.Duration(days: 1)
         let interval = ISO.`8601`.Interval.duration(duration)
-        let r1 = try ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
-        let r2 = try ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
+        let r1 = ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
+        let r2 = ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
 
         #expect(r1 == r2)
     }
@@ -171,8 +171,8 @@ extension `ISO.8601.RecurringInterval Tests`.Unit {
     func `Recurring intervals with different repetitions are not equal`() throws {
         let duration = try ISO.`8601`.Duration(days: 1)
         let interval = ISO.`8601`.Interval.duration(duration)
-        let r1 = try ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
-        let r2 = try ISO.`8601`.RecurringInterval(repetitions: 10, interval: interval)
+        let r1 = ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
+        let r2 = ISO.`8601`.RecurringInterval(repetitions: 10, interval: interval)
 
         #expect(r1 != r2)
     }
@@ -181,8 +181,8 @@ extension `ISO.8601.RecurringInterval Tests`.Unit {
     func `Unlimited and limited recurring intervals are not equal`() throws {
         let duration = try ISO.`8601`.Duration(days: 1)
         let interval = ISO.`8601`.Interval.duration(duration)
-        let r1 = try ISO.`8601`.RecurringInterval(repetitions: nil, interval: interval)
-        let r2 = try ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
+        let r1 = ISO.`8601`.RecurringInterval(repetitions: nil, interval: interval)
+        let r2 = ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
 
         #expect(r1 != r2)
     }
@@ -201,7 +201,7 @@ extension `ISO.8601.RecurringInterval Tests`.`Edge Case` {
     func `Accept zero repetitions`() throws {
         let duration = try ISO.`8601`.Duration(days: 1)
         let interval = ISO.`8601`.Interval.duration(duration)
-        let recurring = try ISO.`8601`.RecurringInterval(repetitions: 0, interval: interval)
+        let recurring = ISO.`8601`.RecurringInterval(repetitions: 0, interval: interval)
 
         #expect(recurring.repetitions == 0)
     }
@@ -242,7 +242,7 @@ extension `ISO.8601.RecurringInterval Tests`.Integration {
         let start = try ISO.`8601`.DateTime(year: 2019, month: 1, day: 1)
         let duration = try ISO.`8601`.Duration(days: 1)
         let interval = ISO.`8601`.Interval.startDuration(start: start, duration: duration)
-        let original = try ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
+        let original = ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
         let formatted = original.description
         let parsed = try ISO.`8601`.RecurringInterval(formatted)
 
@@ -253,7 +253,7 @@ extension `ISO.8601.RecurringInterval Tests`.Integration {
     func `Round-trip unlimited recurring interval`() throws {
         let duration = try ISO.`8601`.Duration(days: 7)
         let interval = ISO.`8601`.Interval.duration(duration)
-        let original = try ISO.`8601`.RecurringInterval(repetitions: nil, interval: interval)
+        let original = ISO.`8601`.RecurringInterval(repetitions: nil, interval: interval)
         let formatted = original.description
         let parsed = try ISO.`8601`.RecurringInterval(formatted)
 
@@ -264,7 +264,7 @@ extension `ISO.8601.RecurringInterval Tests`.Integration {
     func `Recurring interval encodes to JSON string`() throws {
         let duration = try ISO.`8601`.Duration(days: 1)
         let interval = ISO.`8601`.Interval.duration(duration)
-        let recurring = try ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
+        let recurring = ISO.`8601`.RecurringInterval(repetitions: 5, interval: interval)
         let encoder = JSONEncoder()
         let data = try encoder.encode(recurring)
         let string = String(data: data, encoding: .utf8)

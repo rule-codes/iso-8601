@@ -37,11 +37,7 @@ extension ISO.`8601`.RecurringInterval.Parser: Parsing {
         } else {
             count = nil
         }
-        do throws(ISO.`8601`.RecurringInterval.Error) {
-            return try ISO.`8601`.RecurringInterval(repetitions: count, interval: interval)
-        } catch {
-            throw .recurringInterval(error)
-        }
+        return ISO.`8601`.RecurringInterval(repetitions: count, interval: interval)
     }
 }
 

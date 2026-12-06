@@ -19,10 +19,12 @@ extension ISO.`8601`.CalendarDate {
         /// Fails when the parts name no date, month or year. A day needs a month.
         public init(
             year: some BinaryInteger,
-            month: Int? = nil,
-            day: Int? = nil
+            month: (some BinaryInteger)? = Int?.none,
+            day: (some BinaryInteger)? = Int?.none
         ) throws(ISO.`8601`.CalendarDate.Error) {
             let year = Int(clamping: year)
+            let month = month.map { Int(clamping: $0) }
+            let day = day.map { Int(clamping: $0) }
             guard let month else {
                 guard ISO.`8601`.CalendarDate.years.contains(year) else { throw .yearOutOfRange(year) }
                 if let day { throw .dayOutOfRange(day, month: 0, year: year) }

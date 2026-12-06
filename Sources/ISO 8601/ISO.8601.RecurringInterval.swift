@@ -9,17 +9,8 @@ extension ISO.`8601` {
 
         public let interval: Interval
 
-        /// Never throws: a `Cardinal` is never negative. The `throws` keeps the calls of the `Int?` form compiling.
-        public init(repetitions: Cardinal?, interval: Interval) throws(Error) {
+        public init(repetitions: Cardinal?, interval: Interval) {
             self.repetitions = repetitions.map { Int(bitPattern: $0) }
-            self.interval = interval
-        }
-
-        @available(*, deprecated, message: "rewrite: RecurringInterval.init(repetitions: Cardinal(UInt($0)), interval: $1)")
-        @_disfavoredOverload
-        public init(repetitions: Int?, interval: Interval) throws(Error) {
-            guard (repetitions ?? 0) >= 0 else { throw .negativeRepetitions(repetitions ?? 0) }
-            self.repetitions = repetitions
             self.interval = interval
         }
     }
