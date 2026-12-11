@@ -1,6 +1,5 @@
 extension ISO.`8601`.CalendarDate {
 
-    /// A calendar month of a year, ISO 8601's reduced-precision `YYYY-MM`.
     public struct Month: Sendable, Hashable {
 
         public let year: Int
@@ -16,7 +15,6 @@ extension ISO.`8601`.CalendarDate {
             self.month = month
         }
 
-        /// The month `date` falls in.
         public init(_ date: ISO.`8601`.CalendarDate) {
             self.year = date.year
             self.month = date.month
@@ -26,7 +24,6 @@ extension ISO.`8601`.CalendarDate {
 
 extension ISO.`8601`.CalendarDate.Month {
 
-    /// The month `YYYY-MM` spells, or `nil` when it spells none.
     public init?(extended text: some StringProtocol) {
         let parts = text.split(separator: "-", omittingEmptySubsequences: false)
         guard parts.count == 2, parts[0].count == 4, parts[1].count == 2,
@@ -40,7 +37,6 @@ extension ISO.`8601`.CalendarDate.Month {
         }
     }
 
-    /// `YYYY-MM`. ISO 8601 has no basic form of this: `YYYYMM` is too easily read as a two-digit century's date.
     public var extended: String {
         ISO.`8601`.CalendarDate.digits(year, 4) + "-" + ISO.`8601`.CalendarDate.digits(month, 2)
     }

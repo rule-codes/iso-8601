@@ -15,7 +15,6 @@ extension `Calendar Date Zone Tests` {
         try ISO.`8601`.CalendarDate(year: year, month: month, day: day)
     }
 
-    // 2024-03-01T00:00:00Z
     static let midnight: Int64 = 1_709_251_200
 
     @Suite
@@ -38,7 +37,6 @@ extension `Calendar Date Zone Tests` {
 
         @Test
         func `positive offset moves past midnight earlier`() throws {
-            // 2024-02-29T23:00:00Z is 2024-03-01T00:00 at +01:00.
             let zone = try Time.Zone(hours: 1)
             let at = try ISO.`8601`.CalendarDate(`Calendar Date Zone Tests`.instant(midnight - 3_600), in: zone)
             let before = try ISO.`8601`.CalendarDate(`Calendar Date Zone Tests`.instant(midnight - 3_601), in: zone)
@@ -48,7 +46,6 @@ extension `Calendar Date Zone Tests` {
 
         @Test
         func `negative offset moves past midnight later`() throws {
-            // 2024-03-01T05:00:00Z is 2024-03-01T00:00 at -05:00.
             let zone = try Time.Zone(hours: -5)
             let at = try ISO.`8601`.CalendarDate(`Calendar Date Zone Tests`.instant(midnight + 18_000), in: zone)
             let before = try ISO.`8601`.CalendarDate(`Calendar Date Zone Tests`.instant(midnight + 17_999), in: zone)
@@ -58,7 +55,6 @@ extension `Calendar Date Zone Tests` {
 
         @Test
         func `half hour offset`() throws {
-            // 2024-02-29T18:30:00Z is 2024-03-01T00:00 at +05:30.
             let zone = try Time.Zone(hours: 5, minutes: 30)
             let at = try ISO.`8601`.CalendarDate(`Calendar Date Zone Tests`.instant(midnight - 19_800), in: zone)
             let before = try ISO.`8601`.CalendarDate(`Calendar Date Zone Tests`.instant(midnight - 19_801), in: zone)
@@ -68,7 +64,6 @@ extension `Calendar Date Zone Tests` {
 
         @Test
         func `offset with seconds`() throws {
-            // Amsterdam local mean time, +00:19:32.
             let zone = Time.Zone(seconds: 1_172)
             let at = try ISO.`8601`.CalendarDate(`Calendar Date Zone Tests`.instant(midnight - 1_172), in: zone)
             let before = try ISO.`8601`.CalendarDate(`Calendar Date Zone Tests`.instant(midnight - 1_173), in: zone)
@@ -82,7 +77,6 @@ extension `Calendar Date Zone Tests` {
 
         @Test
         func `one instant is two dates across the date line`() throws {
-            // 2024-12-31T12:00:00Z
             let instant = try `Calendar Date Zone Tests`.instant(1_735_646_400)
             let kiritimati = try ISO.`8601`.CalendarDate(instant, in: try Time.Zone(hours: 14))
             let baker = try ISO.`8601`.CalendarDate(instant, in: try Time.Zone(hours: -12))
@@ -92,7 +86,6 @@ extension `Calendar Date Zone Tests` {
 
         @Test
         func `plus fourteen hours at midnight`() throws {
-            // 2024-12-31T10:00:00Z is 2025-01-01T00:00 at +14:00.
             let zone = try Time.Zone(hours: 14)
             let at = try ISO.`8601`.CalendarDate(`Calendar Date Zone Tests`.instant(1_735_639_200), in: zone)
             let before = try ISO.`8601`.CalendarDate(`Calendar Date Zone Tests`.instant(1_735_639_199), in: zone)
@@ -102,7 +95,6 @@ extension `Calendar Date Zone Tests` {
 
         @Test
         func `minus twelve hours at midnight`() throws {
-            // 2025-01-01T12:00:00Z is 2025-01-01T00:00 at -12:00.
             let zone = try Time.Zone(hours: -12)
             let at = try ISO.`8601`.CalendarDate(`Calendar Date Zone Tests`.instant(1_735_732_800), in: zone)
             let before = try ISO.`8601`.CalendarDate(`Calendar Date Zone Tests`.instant(1_735_732_799), in: zone)
@@ -112,7 +104,6 @@ extension `Calendar Date Zone Tests` {
 
         @Test
         func `before the Unix epoch`() throws {
-            // 1969-12-31T23:00:00Z is 1970-01-01T00:00 at +01:00, and 1969-12-31 at UTC.
             let instant = try `Calendar Date Zone Tests`.instant(-3_600)
             let utc = try ISO.`8601`.CalendarDate(instant, in: Time.Zone.utc)
             let plusOne = try ISO.`8601`.CalendarDate(instant, in: try Time.Zone(hours: 1))
@@ -126,7 +117,6 @@ extension `Calendar Date Zone Tests` {
 
         @Test
         func `rule uses the offset in effect at the instant`() throws {
-            // Samoa skipped 2011-12-30: -10:00 until 2011-12-30T10:00:00Z, then +14:00.
             let change: Int64 = 1_325_239_200
             let samoa = Time.Zone.Rule { instant in
                 instant.seconds < change ? .seconds(-36_000) : .seconds(50_400)

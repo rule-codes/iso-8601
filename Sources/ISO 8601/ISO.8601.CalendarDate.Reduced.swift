@@ -1,7 +1,5 @@
 extension ISO.`8601`.CalendarDate {
 
-    /// A calendar date at the precision it is known to: ISO 8601's `YYYY-MM-DD`, or its reduced forms `YYYY-MM` and
-    /// `YYYY`.
     public struct Reduced: Sendable, Hashable {
 
         public let year: Int
@@ -16,7 +14,6 @@ extension ISO.`8601`.CalendarDate {
             self.day = parts.day
         }
 
-        /// Fails when the parts name no date, month or year. A day needs a month.
         public init(
             year: some BinaryInteger,
             month: (some BinaryInteger)? = Int?.none,
@@ -56,7 +53,6 @@ extension ISO.`8601`.CalendarDate.Reduced {
         return .year
     }
 
-    /// The full date, when this is known to the day.
     public var date: ISO.`8601`.CalendarDate? {
         guard let month, let day else { return nil }
         return ISO.`8601`.CalendarDate(unchecked: (year, month, day))
@@ -65,7 +61,6 @@ extension ISO.`8601`.CalendarDate.Reduced {
 
 extension ISO.`8601`.CalendarDate.Reduced {
 
-    /// The date `YYYY-MM-DD`, `YYYY-MM` or `YYYY` spells, or `nil` when it spells none.
     public init?(extended text: some StringProtocol) {
         if let date = ISO.`8601`.CalendarDate(extended: text) {
             self.init(date)
@@ -78,7 +73,6 @@ extension ISO.`8601`.CalendarDate.Reduced {
         }
     }
 
-    /// `YYYY-MM-DD`, `YYYY-MM` or `YYYY`.
     public var extended: String {
         var text = ISO.`8601`.CalendarDate.digits(year, 4)
         if let month { text += "-" + ISO.`8601`.CalendarDate.digits(month, 2) }
@@ -89,7 +83,6 @@ extension ISO.`8601`.CalendarDate.Reduced {
 
 extension ISO.`8601`.CalendarDate.Reduced: Comparable {
 
-    /// Chronological by what is known; a less precise date sorts before a more precise one it contains.
     public static func < (lhs: Self, rhs: Self) -> Bool {
         (lhs.year, lhs.month ?? 0, lhs.day ?? 0) < (rhs.year, rhs.month ?? 0, rhs.day ?? 0)
     }

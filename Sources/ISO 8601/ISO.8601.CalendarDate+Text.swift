@@ -1,6 +1,5 @@
 extension ISO.`8601`.CalendarDate {
 
-    /// The date `YYYY-MM-DD` spells, or `nil` when it spells none.
     public init?(extended text: some StringProtocol) {
         let parts = text.split(separator: "-", omittingEmptySubsequences: false)
         guard parts.count == 3, parts[0].count == 4, parts[1].count == 2, parts[2].count == 2,
@@ -14,7 +13,6 @@ extension ISO.`8601`.CalendarDate {
         }
     }
 
-    /// The date `YYYYMMDD` spells, or `nil` when it spells none.
     public init?(basic text: some StringProtocol) {
         let bytes = Array(text.utf8)
         guard bytes.count == 8, Self.isDigits(text),
@@ -29,17 +27,14 @@ extension ISO.`8601`.CalendarDate {
         }
     }
 
-    /// `YYYY-MM-DD`.
     public var extended: String {
         Self.digits(year, 4) + "-" + Self.digits(month, 2) + "-" + Self.digits(day, 2)
     }
 
-    /// `YYYYMMDD`.
     public var basic: String {
         Self.digits(year, 4) + Self.digits(month, 2) + Self.digits(day, 2)
     }
 
-    /// Whether `text` is ASCII digits alone: `Int` also reads a leading sign, which no date writes.
     static func isDigits(_ text: some StringProtocol) -> Bool {
         text.utf8.allSatisfy { (0x30...0x39).contains($0) }
     }
