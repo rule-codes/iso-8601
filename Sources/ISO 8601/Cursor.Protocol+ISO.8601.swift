@@ -5,20 +5,6 @@ public import Cursor
 extension Cursor.`Protocol` where Element == Byte, Failure == Never {
 
     @usableFromInline
-    mutating func upcoming() -> ASCII.Code? {
-        let mark = checkpoint
-        defer { seek(to: mark) }
-        return next().flatMap { byte in ASCII.Validation.isASCII(byte.bitPattern) ? ASCII.Code(unchecked: byte) : nil }
-    }
-
-    @usableFromInline
-    mutating func advance(past code: ASCII.Code) -> Bool {
-        guard upcoming() == code else { return false }
-        _ = next()
-        return true
-    }
-
-    @usableFromInline
     mutating func decimalDigit() -> Int? {
         guard let code = upcoming(), code.isDigit else { return nil }
         _ = next()
