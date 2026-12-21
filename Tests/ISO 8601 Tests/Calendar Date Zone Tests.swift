@@ -128,6 +128,29 @@ extension `Calendar Date Zone Tests` {
         }
 
         @Test
+        func `a day starts at its local midnight under the rule in effect then`() throws {
+            let amsterdam = Time.Zone.Rule { instant in
+                instant.seconds < 1_711_846_800 ? .seconds(3_600) : .seconds(7_200)
+            }
+            let winter = try Time.Instant(`Calendar Date Zone Tests`.date(2024, 3, 1), in: amsterdam)
+            let summer = try Time.Instant(`Calendar Date Zone Tests`.date(2024, 4, 1), in: amsterdam)
+            #expect(winter == (try `Calendar Date Zone Tests`.instant(midnight - 3_600)))
+            #expect(summer == (try `Calendar Date Zone Tests`.instant(1_711_929_600 - 7_200)))
+            #expect(try ISO.`8601`.CalendarDate(summer, in: amsterdam) == (try `Calendar Date Zone Tests`.date(2024, 4, 1)))
+        }
+
+        @Test
+        func `the day after a skipped day starts at the change`() throws {
+            let change: Int64 = 1_325_239_200
+            let samoa = Time.Zone.Rule { instant in
+                instant.seconds < change ? .seconds(-36_000) : .seconds(50_400)
+            }
+            let start = try Time.Instant(`Calendar Date Zone Tests`.date(2011, 12, 31), in: samoa)
+            #expect(try ISO.`8601`.CalendarDate(start, in: samoa) == (try `Calendar Date Zone Tests`.date(2011, 12, 31)))
+            #expect(start.seconds == change)
+        }
+
+        @Test
         func `fixed rule matches the fixed offset`() throws {
             let zone = try Time.Zone(hours: -5)
             let rule = Time.Zone.Rule { _ in zone }
