@@ -25,10 +25,9 @@ extension ISO.`8601`.CalendarDate {
 extension ISO.`8601`.CalendarDate.Month {
 
     public init?(extended text: some StringProtocol) {
-        let parts = text.split(separator: "-", omittingEmptySubsequences: false)
-        guard parts.count == 2, parts[0].count == 4, parts[1].count == 2,
-            parts.allSatisfy(ISO.`8601`.CalendarDate.isDigits),
-            let year = Int(parts[0]), let month = Int(parts[1])
+        var bytes = text.utf8.makeIterator()
+        guard let year = ISO.`8601`.CalendarDate.number(4, from: &bytes), bytes.next() == 0x2D,
+            let month = ISO.`8601`.CalendarDate.number(2, from: &bytes), bytes.next() == nil
         else { return nil }
         do throws(ISO.`8601`.CalendarDate.Error) {
             try self.init(year: year, month: month)

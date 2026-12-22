@@ -1,10 +1,10 @@
 extension ISO.`8601`.CalendarDate {
 
     public init?(extended text: some StringProtocol) {
-        let parts = text.split(separator: "-", omittingEmptySubsequences: false)
-        guard parts.count == 3, parts[0].count == 4, parts[1].count == 2, parts[2].count == 2,
-            parts.allSatisfy(Self.isDigits),
-            let year = Int(parts[0]), let month = Int(parts[1]), let day = Int(parts[2])
+        var bytes = text.utf8.makeIterator()
+        guard let year = Self.number(4, from: &bytes), bytes.next() == 0x2D,
+            let month = Self.number(2, from: &bytes), bytes.next() == 0x2D,
+            let day = Self.number(2, from: &bytes), bytes.next() == nil
         else { return nil }
         do throws(Error) {
             try self.init(year: year, month: month, day: day)
@@ -14,11 +14,9 @@ extension ISO.`8601`.CalendarDate {
     }
 
     public init?(basic text: some StringProtocol) {
-        let bytes = Array(text.utf8)
-        guard bytes.count == 8, Self.isDigits(text),
-            let year = Int(String(decoding: bytes[0..<4], as: UTF8.self)),
-            let month = Int(String(decoding: bytes[4..<6], as: UTF8.self)),
-            let day = Int(String(decoding: bytes[6..<8], as: UTF8.self))
+        var bytes = text.utf8.makeIterator()
+        guard let year = Self.number(4, from: &bytes), let month = Self.number(2, from: &bytes),
+            let day = Self.number(2, from: &bytes), bytes.next() == nil
         else { return nil }
         do throws(Error) {
             try self.init(year: year, month: month, day: day)
@@ -35,8 +33,13 @@ extension ISO.`8601`.CalendarDate {
         Self.digits(year, 4) + Self.digits(month, 2) + Self.digits(day, 2)
     }
 
-    static func isDigits(_ text: some StringProtocol) -> Bool {
-        text.utf8.allSatisfy { (0x30...0x39).contains($0) }
+    static func number(_ digits: Int, from bytes: inout some IteratorProtocol<UInt8>) -> Int? {
+        var value = 0
+        for _ in 0..<digits {
+            guard let byte = bytes.next(), (0x30...0x39).contains(byte) else { return nil }
+            value = value * 10 + Int(byte - 0x30)
+        }
+        return value
     }
 
     static func digits(_ value: Int, _ count: Int) -> String {

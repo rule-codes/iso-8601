@@ -5,6 +5,19 @@
 
     extension Allocations {
         @Test
+        func `ISO.8601.CalendarDate and its Month read their text in place`() {
+            Self.record("ISO.`8601`.CalendarDate.init(extended:)", expected: 0) {
+                Benchmark.consume(ISO.`8601`.CalendarDate(extended: "2024-01-15"))
+            }
+            Self.record("ISO.`8601`.CalendarDate.init(basic:)", expected: 0) {
+                Benchmark.consume(ISO.`8601`.CalendarDate(basic: "20240115"))
+            }
+            Self.record("ISO.`8601`.CalendarDate.Month.init(extended:)", expected: 0) {
+                Benchmark.consume(ISO.`8601`.CalendarDate.Month(extended: "2024-01"))
+            }
+        }
+
+        @Test
         func `ISO.8601.DateTime.init(_:) reads the text in place`() {
             Self.record("ISO.`8601`.DateTime.init(_:)", expected: 0) {
                 Benchmark.consume(

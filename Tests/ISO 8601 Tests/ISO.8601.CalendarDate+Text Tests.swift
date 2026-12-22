@@ -10,6 +10,9 @@ import Testing
         #expect(ISO.`8601`.CalendarDate(extended: "x") == nil)
         #expect(ISO.`8601`.CalendarDate(extended: "") == nil)
         #expect(ISO.`8601`.CalendarDate(extended: "2091-3-1") == nil)
+        #expect(ISO.`8601`.CalendarDate(extended: "2091-03-01-") == nil)
+        #expect(ISO.`8601`.CalendarDate(extended: "2091-03-011") == nil)
+        #expect(ISO.`8601`.CalendarDate(extended: "2091/03/01") == nil)
     }
 
     @Test func `a basic date is YYYYMMDD on a day the calendar has`() {
