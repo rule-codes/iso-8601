@@ -5,3 +5,5 @@ extension ISO.`8601`.DateTime.Formatter {
         case time(extended: Bool)
     }
 }
+
+extension ISO.`8601`.DateTime.Formatter.Time: Swift.Hashable {}

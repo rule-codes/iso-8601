@@ -1,6 +1,6 @@
 extension ISO.`8601`.Time {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    public enum Error: Swift::Error, Equatable {
 
         case hourOutOfRange(Int)
 
@@ -13,3 +13,5 @@ extension ISO.`8601`.Time {
         case invalidEndOfDay
     }
 }
+
+extension ISO.`8601`.Time.Error: Swift.Hashable {}

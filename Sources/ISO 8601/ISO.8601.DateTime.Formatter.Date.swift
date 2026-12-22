@@ -6,3 +6,5 @@ extension ISO.`8601`.DateTime.Formatter {
         case ordinal(extended: Bool)
     }
 }
+
+extension ISO.`8601`.DateTime.Formatter.Date: Swift.Hashable {}

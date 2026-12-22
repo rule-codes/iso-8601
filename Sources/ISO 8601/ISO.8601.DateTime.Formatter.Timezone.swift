@@ -6,3 +6,5 @@ extension ISO.`8601`.DateTime.Formatter {
         case offset(extended: Bool)
     }
 }
+
+extension ISO.`8601`.DateTime.Formatter.Timezone: Swift.Hashable {}

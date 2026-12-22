@@ -1,6 +1,6 @@
 extension ISO.`8601`.Time.Parser {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    public enum Error: Swift::Error, Equatable {
 
         case syntax(__ISO8601ParseError)
 

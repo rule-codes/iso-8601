@@ -1,6 +1,6 @@
 extension ISO.`8601`.DateTime {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    public enum Error: Swift::Error, Equatable {
 
         case date(ISO.`8601`.CalendarDate.Error)
 
@@ -13,3 +13,5 @@ extension ISO.`8601`.DateTime {
         case nanosecondsOutOfRange(Int)
     }
 }
+
+extension ISO.`8601`.DateTime.Error: Swift.Hashable {}

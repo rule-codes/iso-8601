@@ -27,8 +27,8 @@ extension ISO.`8601` {
             guard hour < 24 || (minute ?? 0, second ?? 0, nanoseconds) == (0, 0, 0) else {
                 throw .invalidEndOfDay
             }
-            guard (0...59).contains(minute ?? 0) else { throw .minuteOutOfRange(minute ?? 0) }
-            guard (0...60).contains(second ?? 0) else { throw .secondOutOfRange(second ?? 0) }
+            if let minute, !(0...59).contains(minute) { throw .minuteOutOfRange(minute) }
+            if let second, !(0...60).contains(second) { throw .secondOutOfRange(second) }
             guard (0..<1_000_000_000).contains(nanoseconds) else {
                 throw .nanosecondsOutOfRange(nanoseconds)
             }

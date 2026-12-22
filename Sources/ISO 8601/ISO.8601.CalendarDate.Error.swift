@@ -1,6 +1,6 @@
 extension ISO.`8601`.CalendarDate {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    public enum Error: Swift::Error, Equatable {
 
         case yearOutOfRange(Int)
 
@@ -11,3 +11,5 @@ extension ISO.`8601`.CalendarDate {
         case daysSinceUnixEpochOutOfRange(Int)
     }
 }
+
+extension ISO.`8601`.CalendarDate.Error: Swift.Hashable {}

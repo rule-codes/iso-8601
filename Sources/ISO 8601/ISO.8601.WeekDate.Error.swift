@@ -1,6 +1,6 @@
 extension ISO.`8601`.WeekDate {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    public enum Error: Swift::Error, Equatable {
 
         case yearOutOfRange(Int)
 
@@ -9,3 +9,5 @@ extension ISO.`8601`.WeekDate {
         case weekdayOutOfRange(Int)
     }
 }
+
+extension ISO.`8601`.WeekDate.Error: Swift.Hashable {}

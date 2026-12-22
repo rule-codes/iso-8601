@@ -5,3 +5,5 @@ extension ISO.`8601`.DateTime.Formatter {
         case digits(Int)
     }
 }
+
+extension ISO.`8601`.DateTime.Formatter.Fraction: Swift.Hashable {}
