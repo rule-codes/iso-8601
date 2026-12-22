@@ -10,7 +10,7 @@ extension ISO.`8601`.Time {
 extension ISO.`8601`.Time.Parser {
 
     public static func parse(_ value: String) throws(Error) -> ISO.`8601`.Time {
-        var input = [Byte](utf8: value)[...]
+        var input = ISO.`8601`.Text(value)
         let clock: Clock
         do throws(__ISO8601ParseError) {
             clock = try Self.clock(&input)
@@ -37,23 +37,23 @@ extension ISO.`8601`.Time.Parser {
 
     private typealias Clock = (hour: Int, minute: Int?, second: Int?, nanoseconds: Int)
 
-    private static func clock(_ input: inout ArraySlice<Byte>) throws(__ISO8601ParseError) -> Clock {
-        let hour = try ISO.`8601`.Digits<ArraySlice<Byte>>(count: 2).parse(&input)
+    private static func clock(_ input: inout ISO.`8601`.Text) throws(__ISO8601ParseError) -> Clock {
+        let hour = try ISO.`8601`.Digits<ISO.`8601`.Text>(count: 2).parse(&input)
         let extended = input.advance(past: .colon)
         guard extended || input.upcoming()?.isDigit == true else { return (hour, nil, nil, 0) }
-        let minute = try ISO.`8601`.Digits<ArraySlice<Byte>>(count: 2).parse(&input)
+        let minute = try ISO.`8601`.Digits<ISO.`8601`.Text>(count: 2).parse(&input)
         guard extended ? input.advance(past: .colon) : input.upcoming()?.isDigit == true else {
             return (hour, minute, nil, 0)
         }
-        let second = try ISO.`8601`.Digits<ArraySlice<Byte>>(count: 2).parse(&input)
+        let second = try ISO.`8601`.Digits<ISO.`8601`.Text>(count: 2).parse(&input)
         return (hour, minute, second, input.nanosecondFraction() ?? 0)
     }
 
-    private static func offset(_ input: inout ArraySlice<Byte>) throws(Error) -> ISO.`8601`.Timezone.Offset? {
+    private static func offset(_ input: inout ISO.`8601`.Text) throws(Error) -> ISO.`8601`.Timezone.Offset? {
         guard !input.isEmpty else { return nil }
-        let parsed: ISO.`8601`.Timezone.Offset.Parse<ArraySlice<Byte>>.Output
+        let parsed: ISO.`8601`.Timezone.Offset.Parse<ISO.`8601`.Text>.Output
         do throws(__ISO8601ParseError) {
-            parsed = try ISO.`8601`.Timezone.Offset.Parse<ArraySlice<Byte>>().parse(&input)
+            parsed = try ISO.`8601`.Timezone.Offset.Parse<ISO.`8601`.Text>().parse(&input)
         } catch {
             throw .syntax(error)
         }

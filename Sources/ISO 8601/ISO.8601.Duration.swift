@@ -80,8 +80,8 @@ extension ISO.`8601`.Duration: CustomStringConvertible {
 extension ISO.`8601`.Duration {
 
     public init(_ string: String) throws(ISO.`8601`.Duration.Parser.Error) {
-        var input = [Byte](utf8: string)[...]
-        let value = try ISO.`8601`.Duration.Parser<ArraySlice<Byte>>().parse(&input)
+        var input = ISO.`8601`.Text(string)
+        let value = try ISO.`8601`.Duration.Parser<ISO.`8601`.Text>().parse(&input)
         guard input.isEmpty else { throw .unexpectedTrailingInput }
         self = value
     }

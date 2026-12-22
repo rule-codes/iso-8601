@@ -175,8 +175,8 @@ extension ISO.`8601`.DateTime: CustomStringConvertible {
 extension ISO.`8601`.DateTime {
 
     public init(_ string: String) throws(ISO.`8601`.DateTime.Parser.Error) {
-        var input = [Byte](utf8: string)[...]
-        let value = try ISO.`8601`.DateTime.Parser<ArraySlice<Byte>>().parse(&input)
+        var input = ISO.`8601`.Text(string)
+        let value = try ISO.`8601`.DateTime.Parser<ISO.`8601`.Text>().parse(&input)
         guard input.isEmpty else { throw .unexpectedTrailingInput }
         self = value
     }

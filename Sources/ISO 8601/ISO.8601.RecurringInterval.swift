@@ -47,8 +47,8 @@ extension ISO.`8601`.RecurringInterval: CustomStringConvertible {
 extension ISO.`8601`.RecurringInterval {
 
     public init(_ string: String) throws(ISO.`8601`.RecurringInterval.Parser.Error) {
-        var input = [Byte](utf8: string)[...]
-        let value = try ISO.`8601`.RecurringInterval.Parser<ArraySlice<Byte>>().parse(&input)
+        var input = ISO.`8601`.Text(string)
+        let value = try ISO.`8601`.RecurringInterval.Parser<ISO.`8601`.Text>().parse(&input)
         guard input.isEmpty else { throw .unexpectedTrailingInput }
         self = value
     }

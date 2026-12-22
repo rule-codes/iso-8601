@@ -14,9 +14,12 @@ extension Cursor.`Protocol` where Element == Byte, Failure == Never {
     @usableFromInline
     mutating func nanosecondFraction() -> Int? {
         guard advance(past: .period) || advance(past: .comma) else { return nil }
-        var digits: [Int] = []
-        while let digit = decimalDigit() { digits.append(digit) }
-        return (digits.prefix(9) + repeatElement(0, count: max(0, 9 - digits.count)))
-            .reduce(0) { $0 * 10 + $1 }
+        var nanoseconds = 0
+        var unit = 100_000_000
+        while let digit = decimalDigit() {
+            nanoseconds += digit * unit
+            unit /= 10
+        }
+        return nanoseconds
     }
 }

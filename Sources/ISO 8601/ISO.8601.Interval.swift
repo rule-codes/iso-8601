@@ -102,8 +102,8 @@ extension ISO.`8601`.Interval {
 extension ISO.`8601`.Interval {
 
     public init(_ string: String) throws(ISO.`8601`.Interval.Parser.Error) {
-        var input = [Byte](utf8: string)[...]
-        let value = try ISO.`8601`.Interval.Parser<ArraySlice<Byte>>().parse(&input)
+        var input = ISO.`8601`.Text(string)
+        let value = try ISO.`8601`.Interval.Parser<ISO.`8601`.Text>().parse(&input)
         guard input.isEmpty else { throw .unexpectedTrailingInput }
         self = value
     }

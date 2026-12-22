@@ -220,6 +220,13 @@ extension `ISO.8601.Time Tests`.Unit {
     }
 
     @Test
+    func `Parse time keeps nine digits of a longer fraction`() throws {
+        let time = try ISO.`8601`.Time.Parser.parse("12:30:45.12345678987654321012345")
+
+        #expect(time.nanoseconds == 123_456_789)
+    }
+
+    @Test
     func `Parse time with UTC timezone`() throws {
         let time = try ISO.`8601`.Time.Parser.parse("12:30:45Z")
 
