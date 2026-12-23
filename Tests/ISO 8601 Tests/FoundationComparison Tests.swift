@@ -19,21 +19,21 @@ extension `FoundationComparison Tests`.`Foundation Comparison Tests`.`Edge Case`
 
     @Test
     func `Ordinal date: Feb 29 in leap year is day 60`() throws {
-        let dt = try ISO.`8601`.DateTime(year: 2024, month: 2, day: 29)
+        let dt = try ISO.`8601`.`1`.DateTime(year: 2024, month: 2, day: 29)
         #expect(dt.date.ordinalDay == 60, "Feb 29 in leap year should be day 60")
 
-        let ordinal = ISO.`8601`.OrdinalDate(dt.date)
+        let ordinal = ISO.`8601`.`1`.OrdinalDate(dt.date)
         #expect(ordinal.day == 60)
 
-        let reconstituted = try ISO.`8601`.DateTime(date: ISO.`8601`.CalendarDate(ordinal))
+        let reconstituted = try ISO.`8601`.`1`.DateTime(date: ISO.`8601`.`1`.CalendarDate(ordinal))
         #expect(reconstituted.date.month == 2)
         #expect(reconstituted.date.day == 29)
     }
 
     @Test
     func `Ordinal date: Day 60 in common year is March 1`() throws {
-        let ordinal = try ISO.`8601`.OrdinalDate(year: 2023, day: 60)
-        let dt = try ISO.`8601`.DateTime(date: ISO.`8601`.CalendarDate(ordinal))
+        let ordinal = try ISO.`8601`.`1`.OrdinalDate(year: 2023, day: 60)
+        let dt = try ISO.`8601`.`1`.DateTime(date: ISO.`8601`.`1`.CalendarDate(ordinal))
 
         #expect(dt.date.month == 3, "Day 60 in common year should be March")
         #expect(dt.date.day == 1, "Day 60 in common year should be March 1")
@@ -42,13 +42,13 @@ extension `FoundationComparison Tests`.`Foundation Comparison Tests`.`Edge Case`
     @Test
     func `Ordinal date: Day 366 valid in leap year, invalid in common year`() throws {
 
-        let leapYearOrdinal = try ISO.`8601`.OrdinalDate(year: 2024, day: 366)
-        let dt = try ISO.`8601`.DateTime(date: ISO.`8601`.CalendarDate(leapYearOrdinal))
+        let leapYearOrdinal = try ISO.`8601`.`1`.OrdinalDate(year: 2024, day: 366)
+        let dt = try ISO.`8601`.`1`.DateTime(date: ISO.`8601`.`1`.CalendarDate(leapYearOrdinal))
         #expect(dt.date.month == 12)
         #expect(dt.date.day == 31)
 
-        #expect(throws: ISO.`8601`.OrdinalDate.Error.self) {
-            _ = try ISO.`8601`.OrdinalDate(year: 2023, day: 366)
+        #expect(throws: ISO.`8601`.`1`.OrdinalDate.Error.self) {
+            _ = try ISO.`8601`.`1`.OrdinalDate(year: 2023, day: 366)
         }
     }
 }
@@ -81,8 +81,8 @@ extension `FoundationComparison Tests`.`Foundation Comparison Tests`.Integration
         expected: (weekYear: Int, week: Int, weekday: Int),
         desc: String
     ) throws {
-        let dt = try ISO.`8601`.DateTime(year: year, month: month, day: day)
-        let weekDate = ISO.`8601`.WeekDate(dt.date)
+        let dt = try ISO.`8601`.`1`.DateTime(year: year, month: month, day: day)
+        let weekDate = ISO.`8601`.`1`.WeekDate(dt.date)
 
         #expect(weekDate.weekYear == expected.weekYear, "\(desc) - week-year")
         #expect(weekDate.week == expected.week, "\(desc) - week number")
@@ -101,8 +101,8 @@ extension `FoundationComparison Tests`.`Foundation Comparison Tests`.Integration
         arguments: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
     )
     func `ISO 8601 rule: January 4 is always in week 1`(year: Int) throws {
-        let dt = try ISO.`8601`.DateTime(year: year, month: 1, day: 4)
-        let weekDate = ISO.`8601`.WeekDate(dt.date)
+        let dt = try ISO.`8601`.`1`.DateTime(year: year, month: 1, day: 4)
+        let weekDate = ISO.`8601`.`1`.WeekDate(dt.date)
 
         #expect(weekDate.weekYear == year, "Jan 4, \(year) should be in year \(year)")
         #expect(weekDate.week == 1, "Jan 4, \(year) must be in week 1 by ISO 8601 definition")
@@ -128,11 +128,11 @@ extension `FoundationComparison Tests`.`Foundation Comparison Tests`.Integration
     )
     func `Weeks in year`(year: Int, expectedWeeks: Int, desc: String) throws {
 
-        let lastDay = ISO.`8601`.CalendarDate.isLeapYear(year) ? 31 : 30
-        let dt = try ISO.`8601`.DateTime(year: year, month: 12, day: lastDay)
+        let lastDay = ISO.`8601`.`1`.CalendarDate.isLeapYear(year) ? 31 : 30
+        let dt = try ISO.`8601`.`1`.DateTime(year: year, month: 12, day: lastDay)
 
         if expectedWeeks == 53 {
-            let weekDate = ISO.`8601`.WeekDate(dt.date)
+            let weekDate = ISO.`8601`.`1`.WeekDate(dt.date)
             #expect(weekDate.weekYear == year, "\(desc) - year should have week 53")
             #expect(weekDate.week == 53, "\(desc) - should have 53 weeks")
 
@@ -142,17 +142,17 @@ extension `FoundationComparison Tests`.`Foundation Comparison Tests`.Integration
             #expect(weekOfYear == 53, "Foundation confirms: \(desc) has 53 weeks")
         }
 
-        let weeks = ISO.`8601`.WeekDate.numberOfWeeks(inWeekYear: year)
+        let weeks = ISO.`8601`.`1`.WeekDate.numberOfWeeks(inWeekYear: year)
         #expect(Int(bitPattern: weeks) == expectedWeeks, "\(desc) should have exactly \(expectedWeeks) weeks")
     }
 
     @Test
     func `ISO weekday numbering: Monday=1, Sunday=7`() throws {
 
-        let monday = try ISO.`8601`.DateTime(year: 2024, month: 1, day: 1)
+        let monday = try ISO.`8601`.`1`.DateTime(year: 2024, month: 1, day: 1)
         #expect(monday.date.weekday.isoNumber == 1, "Monday should be 1")
 
-        let sunday = try ISO.`8601`.DateTime(year: 2024, month: 1, day: 7)
+        let sunday = try ISO.`8601`.`1`.DateTime(year: 2024, month: 1, day: 7)
         #expect(sunday.date.weekday.isoNumber == 7, "Sunday should be 7")
 
         let calendar = Calendar(identifier: .iso8601)
@@ -166,7 +166,7 @@ extension `FoundationComparison Tests`.`Foundation Comparison Tests`.Integration
 
     @Test
     func `Parse extended format: 2024-01-15`() throws {
-        let dt = try ISO.`8601`.DateTime("2024-01-15")
+        let dt = try ISO.`8601`.`1`.DateTime("2024-01-15")
         #expect(dt.date.year == 2024)
         #expect(dt.date.month == 1)
         #expect(dt.date.day == 15)
@@ -182,7 +182,7 @@ extension `FoundationComparison Tests`.`Foundation Comparison Tests`.Integration
 
     @Test
     func `Parse basic format: 20240115`() throws {
-        let dt = try ISO.`8601`.DateTime("20240115")
+        let dt = try ISO.`8601`.`1`.DateTime("20240115")
         #expect(dt.date.year == 2024)
         #expect(dt.date.month == 1)
         #expect(dt.date.day == 15)
@@ -200,7 +200,7 @@ extension `FoundationComparison Tests`.`Foundation Comparison Tests`.Integration
     @Test
     func `Historical date: July 4, 1776 (Thursday)`() throws {
 
-        let dt = try ISO.`8601`.DateTime(year: 1776, month: 7, day: 4)
+        let dt = try ISO.`8601`.`1`.DateTime(year: 1776, month: 7, day: 4)
 
         let dayNum = dt.date.weekday.gregorianNumber
 
@@ -223,16 +223,16 @@ extension `FoundationComparison Tests`.`Foundation Comparison Tests`.Integration
         ]
     )
     func `Round-trip conversions`(year: Int, month: Int, day: Int, desc: String) throws {
-        let original = try ISO.`8601`.DateTime(year: year, month: month, day: day)
+        let original = try ISO.`8601`.`1`.DateTime(year: year, month: month, day: day)
 
-        let weekDate = ISO.`8601`.WeekDate(original.date)
-        let fromWeekDate = try ISO.`8601`.DateTime(date: ISO.`8601`.CalendarDate(weekDate))
+        let weekDate = ISO.`8601`.`1`.WeekDate(original.date)
+        let fromWeekDate = try ISO.`8601`.`1`.DateTime(date: ISO.`8601`.`1`.CalendarDate(weekDate))
         #expect(fromWeekDate.date.year == year, "\(desc) - week date year")
         #expect(fromWeekDate.date.month == month, "\(desc) - week date month")
         #expect(fromWeekDate.date.day == day, "\(desc) - week date day")
 
-        let ordinal = ISO.`8601`.OrdinalDate(original.date)
-        let fromOrdinal = try ISO.`8601`.DateTime(date: ISO.`8601`.CalendarDate(ordinal))
+        let ordinal = ISO.`8601`.`1`.OrdinalDate(original.date)
+        let fromOrdinal = try ISO.`8601`.`1`.DateTime(date: ISO.`8601`.`1`.CalendarDate(ordinal))
         #expect(fromOrdinal.date.year == year, "\(desc) - ordinal year")
         #expect(fromOrdinal.date.month == month, "\(desc) - ordinal month")
         #expect(fromOrdinal.date.day == day, "\(desc) - ordinal day")
