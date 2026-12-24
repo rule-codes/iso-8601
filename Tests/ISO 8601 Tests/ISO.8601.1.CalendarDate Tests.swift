@@ -83,4 +83,10 @@ import Testing
         #expect(throws: ISO.`8601`.`1`.Time.Error.self) { try ISO.`8601`.`1`.Time(hour: 1, minute: 60) }
         #expect(throws: ISO.`8601`.`1`.Time.Error.self) { try ISO.`8601`.`1`.Time(hour: 1, second: 61) }
     }
+
+    @Test func `a day outside the four-digit years is clamped to the first or the last`() {
+        #expect(ISO.`8601`.`1`.CalendarDate(clampingDaysSinceUnixEpoch: 0).basic == "19700101")
+        #expect(ISO.`8601`.`1`.CalendarDate(clampingDaysSinceUnixEpoch: Int.min).basic == "00000101")
+        #expect(ISO.`8601`.`1`.CalendarDate(clampingDaysSinceUnixEpoch: Int.max).basic == "99991231")
+    }
 }

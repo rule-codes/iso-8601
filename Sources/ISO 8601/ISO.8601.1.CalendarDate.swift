@@ -61,6 +61,11 @@ extension ISO.`8601`.`1`.CalendarDate {
         self.init(unchecked: Self.civil(daysSinceUnixEpoch: days))
     }
 
+    public init(clampingDaysSinceUnixEpoch days: some BinaryInteger) {
+        let range = Self.representableDays
+        self.init(unchecked: Self.civil(daysSinceUnixEpoch: min(max(Int(clamping: days), range.lowerBound), range.upperBound)))
+    }
+
     public var daysSinceUnixEpoch: Int {
         Self.daysSinceUnixEpoch(year: year, month: month, day: day)
     }
