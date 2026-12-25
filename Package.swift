@@ -28,6 +28,7 @@ let package = Package(
             dependencies: [
                 .product(name: "ISO", package: "iso"),
                 .product(name: "ASCII", package: "ascii"),
+                .product(name: "ASCII Grammar", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Cursor", package: "cursor"),
                 .product(name: "Parser", package: "parser"),

@@ -1,4 +1,5 @@
-public import ASCII
+import ASCII
+public import ASCII_Grammar
 public import Byte
 public import Cursor
 import Parser
