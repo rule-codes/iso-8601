@@ -15,32 +15,18 @@ let package = Package(
         .library(name: "ISO 8601", targets: ["ISO 8601"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/iso", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ascii", branch: "main", traits: ["Parser"]),
-        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
-        .package(url: "https://github.com/rule-codes/cursor", branch: "main"),
-        .package(url: "https://github.com/rule-codes/parser", branch: "main", traits: ["Map", "IteratorLeaves", "Product", "Skip", "Append", "Either", "Iterator"]),
-        .package(url: "https://github.com/rule-codes/time", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso", branch: "main")
     ],
     targets: [
         .target(
             name: "ISO 8601",
             dependencies: [
-                .product(name: "ISO", package: "iso"),
-                .product(name: "ASCII", package: "ascii"),
-                .product(name: "ASCII Grammar", package: "ascii"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "Cursor", package: "cursor"),
-                .product(name: "Parser", package: "parser"),
-                .product(name: "Time", package: "time"),
+                .product(name: "ISO", package: "iso")
             ]
         ),
         .testTarget(
             name: "ISO 8601 Tests",
-            dependencies: [
-                .target(name: "ISO 8601"),
-                .product(name: "Time", package: "time"),
-            ]
+            dependencies: [.target(name: "ISO 8601")]
         ),
     ],
     swiftLanguageModes: [.v6]
