@@ -1,6 +1,6 @@
 # iso-8601
 
-Use this package when you write a Swift package for a part of ISO 8601, on dates and times, and need the shared namespace to put it in.
+Use this package when you need to read or write ISO 8601 text: dates and times, durations, intervals and repeating intervals.
 
 Class: standard.
 
