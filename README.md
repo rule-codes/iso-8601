@@ -1,5 +1,7 @@
 # iso-8601
 
+An independent implementation of ISO 8601. Not affiliated with, endorsed by or certified by ISO.
+
 Use this package when you need to read or write ISO 8601 text: dates and times, durations, intervals and repeating intervals.
 
 Class: standard.
